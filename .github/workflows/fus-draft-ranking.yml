@@ -1,0 +1,27 @@
+name: Stage FUS Draft ranking activity
+on:
+  push:
+    branches: [codex/fus-draft-ranking-stage]
+permissions:
+  contents: write
+jobs:
+  stage:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: b7b58843aedb971e50176f6998cb0047ada9eedb
+      - name: Assemble and verify the release
+        shell: bash
+        run: |
+          base64 -d <<'PATCH' | gzip -dc > "$RUNNER_TEMP/fus-draft.patch"
+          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
+          PATCH
+          git apply --check "$RUNNER_TEMP/fus-draft.patch"
+          git apply --index "$RUNNER_TEMP/fus-draft.patch"
+          test "$(git hash-object index.html)" = '0c2f03d5fb5b332d4b5baad02a775f3d93034037'
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Award rival RP after FUS Draft rounds'
+          git push origin HEAD:refs/heads/codex/fus-draft-ranking-ready
