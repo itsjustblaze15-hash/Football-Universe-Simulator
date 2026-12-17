@@ -1,0 +1,27 @@
+name: Prepare fair FUS Draft RP release
+on:
+  push:
+    branches: [codex/fus-draft-fair-rp-stage]
+permissions:
+  contents: write
+jobs:
+  stage:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 5f0a8cfa016e6635c29eb6d48b79ada80c454d87
+      - name: Apply and verify approved release patch
+        shell: bash
+        run: |
+          base64 -d <<'PATCH' | gzip -dc > "$RUNNER_TEMP/fus.patch"
+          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
+          PATCH
+          git apply --check "$RUNNER_TEMP/fus.patch"
+          git apply --index "$RUNNER_TEMP/fus.patch"
+          test "$(git hash-object index.html)" = '55e0a6ba884b47548431179345a560e6981905b9'
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Use the same FUS Draft RP rules for player and rivals'
+          git push origin HEAD:refs/heads/codex/fus-draft-fair-rp-ready
